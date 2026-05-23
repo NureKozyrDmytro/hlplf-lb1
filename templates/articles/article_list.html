@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Список статей{% endblock %}
+
+{% block content %}
+<section class="page-title">
+    <div>
+        <p class="eyebrow">Лабораторна робота</p>
+        <h1>Список статей</h1>
+    </div>
+    {% if user.is_authenticated %}
+        <a class="button" href="{% url 'article_create' %}">Додати статтю</a>
+    {% endif %}
+</section>
+
+<section class="article-grid">
+    {% for article in articles %}
+        <article class="article-card">
+            <time datetime="{{ article.publication_date|date:'c' }}">
+                {{ article.publication_date|date:"d.m.Y H:i" }}
+            </time>
+            <h2><a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a></h2>
+            <p>{{ article.text|truncatewords:28 }}</p>
+            <div class="card-actions">
+                <a href="{% url 'article_detail' article.pk %}">Читати</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'article_update' article.pk %}">Редагувати</a>
+                    <a class="danger-link" href="{% url 'article_delete' article.pk %}">Видалити</a>
+                {% endif %}
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <h2>Статей поки немає</h2>
+            <p>Додайте першу статтю через адмін-панель або через форму на сайті.</p>
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}

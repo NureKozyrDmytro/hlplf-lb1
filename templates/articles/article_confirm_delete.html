@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Видалення статті{% endblock %}
+
+{% block content %}
+<section class="form-panel narrow">
+    <h1>Видалити статтю?</h1>
+    <p>Стаття "{{ object.title }}" буде видалена без можливості відновлення.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions">
+            <button class="button danger" type="submit">Так, видалити</button>
+            <a href="{% url 'article_detail' object.pk %}">Скасувати</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

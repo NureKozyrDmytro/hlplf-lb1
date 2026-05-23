@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Редагування{% else %}Нова стаття{% endif %}{% endblock %}
+
+{% block content %}
+<section class="form-panel">
+    <h1>{% if object %}Редагувати статтю{% else %}Додати статтю{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button class="button" type="submit">Зберегти</button>
+            <a href="{% url 'article_list' %}">Скасувати</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

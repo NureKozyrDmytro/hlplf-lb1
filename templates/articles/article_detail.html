@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<article class="article-detail">
+    <time datetime="{{ article.publication_date|date:'c' }}">
+        {{ article.publication_date|date:"d.m.Y H:i" }}
+    </time>
+    <h1>{{ article.title }}</h1>
+    <div class="article-text">{{ article.text|linebreaks }}</div>
+    {% if user.is_authenticated %}
+        <div class="actions">
+            <a class="button" href="{% url 'article_update' article.pk %}">Редагувати</a>
+            <a class="button danger" href="{% url 'article_delete' article.pk %}">Видалити</a>
+        </div>
+    {% endif %}
+</article>
+{% endblock %}
